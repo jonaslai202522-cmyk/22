@@ -83,7 +83,7 @@ button,input{font-family:inherit;cursor:pointer}
 footer{margin-top:32px;text-align:center;color:var(--text-3);font-size:13px}
 .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);
   background:rgba(20,32,24,.94);color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;
-  z-index:99;opacity:0;transition:opacity .25s;pointer-events:none;max-width:88vw;text-align:center}
+  z-index:200;opacity:0;transition:opacity .25s;pointer-events:none;max-width:88vw;text-align:center}
 .toast.show{opacity:1}
 @media (max-width:640px){
   .wrap{padding:0 0 32px}
@@ -127,13 +127,132 @@ footer{margin-top:32px;text-align:center;color:var(--text-3);font-size:13px}
 .qr-btn-open{background:#3b86f7;color:#fff}
 .qr-btn-copy{background:#47c97b;color:#fff}
 .qr-btn-close{background:#f2f3f5;color:#8c9099;border:1px solid #e4e6ea}
+/* 顶部功能按钮 */
+.top-bar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:nowrap;margin:2px 0 8px}
+.top-bar>button{white-space:nowrap;flex:0 0 auto}
+@media (max-width:640px){
+  .top-bar{gap:5px}
+  .top-bar .anti-loss-btn{font-size:11px;padding:8px 10px;gap:3px}
+  .top-bar .utility-btn{font-size:11px;padding:8px 10px}
+}
+@media (max-width:380px){
+  .top-bar{gap:4px}
+  .top-bar .anti-loss-btn{font-size:10.5px;padding:7px 8px}
+  .top-bar .utility-btn{font-size:10.5px;padding:7px 8px}
+}
+.utility-btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--green-deep);
+  background:#fff;border:1px solid rgba(76,175,80,.35);border-radius:999px;padding:10px 20px;
+  box-shadow:0 4px 14px rgba(46,90,53,.07);transition:transform .15s,background .15s}
+.utility-btn:hover{background:var(--green-soft)}
+.utility-btn:active{transform:scale(.97)}
+/* 添加到桌面教程 · 参考样式 */
+.desk-mask{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.45);padding:16px}
+.desk-mask.show{display:flex}
+.desk-card{width:min(92vw,390px);max-height:90vh;overflow-y:auto;background:#fff;border-radius:16px;
+  box-shadow:0 20px 60px rgba(0,0,0,.24);animation:qrPop .18s ease-out}
+.desk-head{position:relative;padding:22px 20px 0}
+.desk-title{font-size:19px;font-weight:800;color:#222;margin-bottom:8px;padding-right:34px}
+.desk-sub{font-size:13px;color:#8b9099;line-height:1.5}
+.desk-x{position:absolute;right:14px;top:16px;width:32px;height:32px;border:0;border-radius:50%;
+  background:#f4f5f7;color:#9aa0a8;font-size:18px;line-height:1;cursor:pointer}
+.desk-x:hover{background:#e9ebef;color:#555}
+.desk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 20px 12px}
+.desk-tab{height:42px;border:1px solid #e5e8eb;border-radius:10px;background:#fff;color:#555;
+  font-size:14px;font-weight:700;cursor:pointer;transition:all .15s}
+.desk-tab.on{background:#10b965;border-color:#10b965;color:#fff;box-shadow:0 5px 14px rgba(16,185,101,.24)}
+.desk-steps{padding:0 20px 10px;display:flex;flex-direction:column;gap:10px}
+.desk-step{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #eef1f2;
+  border-radius:12px;background:#fafcfb}
+.desk-num{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#10b965;color:#fff;
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.desk-step-t{font-size:14px;font-weight:800;color:#222;line-height:1.45}
+.desk-step-d{font-size:12px;color:#8b9099;line-height:1.55;margin-top:4px}
+.desk-actions{display:grid;grid-template-columns:1fr 1.7fr;gap:10px;padding:6px 20px 20px}
+.desk-btn{height:44px;border:0;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer}
+.desk-btn-copy{background:#f2f4f5;color:#5c626b}
+.desk-btn-ok{background:#10b965;color:#fff;box-shadow:0 6px 16px rgba(16,185,101,.24)}
+.desk-btn:active{transform:scale(.98)}
+/* 设置背景 */
+.bg-body{padding:0 20px 6px}
+.bg-label{font-size:13px;font-weight:700;color:#555;margin:8px 0 10px}
+.bg-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.bg-preset{height:64px;border:2px solid transparent;border-radius:10px;cursor:pointer;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);font-size:12px;font-weight:700;color:#2e4a35;
+  display:flex;align-items:flex-end;padding:6px 8px}
+.bg-preset.on{border-color:#10b965}
+.bg-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bg-upload{flex:0 0 auto;padding:9px 14px;border-radius:8px;background:#f2f4f5;color:#4b515a;
+  font-size:13px;font-weight:700;cursor:pointer}
+.bg-input{flex:1;min-width:0;height:36px;padding:0 10px;border:1px solid #e3e6e9;border-radius:8px;
+  font-size:13px;color:#333;outline:none}
+.bg-input:focus{border-color:#10b965}
+.bg-apply{padding:0 14px;height:36px;border:0;border-radius:8px;background:#10b965;color:#fff;
+  font-size:13px;font-weight:700;cursor:pointer}
+.bg-veil-row{font-size:13px;color:#666}
+.bg-veil-row input[type=range]{flex:1;accent-color:#10b965}
+/* 我的收藏 · 仿参考样式（五角星改为爱心） */
+.fav-panel{background:linear-gradient(180deg,#e9f8e3,#dff3d8);border:1px solid #cdebc4;
+  border-radius:16px;padding:12px;margin-bottom:14px}
+.fav-toggle{display:inline-flex;align-items:center;gap:8px;border:2px solid #fff;
+  background:linear-gradient(180deg,#ffb62e,#ff8a00);color:#fff;font-size:15px;font-weight:800;
+  border-radius:999px;padding:8px 22px;box-shadow:0 4px 12px rgba(255,138,0,.28);cursor:pointer;
+  transition:transform .15s,filter .15s}
+.fav-toggle:hover{filter:brightness(1.04)}
+.fav-toggle:active{transform:scale(.97)}
+.fav-toggle .arrow{font-size:12px;opacity:.95}
+.fav-toggle .heart{font-size:17px;color:#fff}
+.fav-body{margin-top:10px}
+.fav-panel:not(.open) .fav-body{display:none}
+.fav-tip{background:rgba(255,255,255,.86);border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#6f846f;line-height:1.5}
+.fav-tip .heart-o{color:#ff7a45;font-weight:700}
+.fav-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px;
+  background:rgba(255,255,255,.86);border-radius:12px}
+@media (max-width:640px){.fav-grid{gap:6px;padding:8px}}
+.chip,.qchip{position:relative}
+.fav-mark{position:absolute;top:2px;right:4px;font-size:14px;line-height:1;color:rgba(46,74,53,.28);
+  cursor:pointer;user-select:none;padding:2px 3px;border-radius:6px;transition:color .15s,transform .15s}
+.fav-mark:hover{color:#ff6b6b;transform:scale(1.15)}
+.fav-mark.on{color:#ff4d6d}
+/* 一键生成收藏二维码 */
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.fav-qr-btn{display:inline-flex;align-items:center;gap:6px;border:2px solid #fff;
+  background:linear-gradient(180deg,#38c96c,#12a550);color:#fff;font-size:14px;font-weight:800;
+  border-radius:999px;padding:8px 18px;box-shadow:0 4px 12px rgba(18,165,80,.24);cursor:pointer;
+  white-space:nowrap;transition:transform .15s,filter .15s}
+.fav-qr-btn:hover{filter:brightness(1.05)}
+.fav-qr-btn:active{transform:scale(.97)}
+@media (max-width:640px){.fav-bar{gap:6px}.fav-qr-btn{font-size:11px;padding:8px 10px}}
+.favqr-mask{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.5);padding:16px}
+.favqr-mask.show{display:flex}
+.favqr-card{width:min(94vw,420px);max-height:92vh;overflow-y:auto;background:#fff;border-radius:16px;
+  box-shadow:0 20px 60px rgba(0,0,0,.28);animation:qrPop .18s ease-out;text-align:center}
+.favqr-head{position:relative;padding:16px 16px 10px;font-size:16px;font-weight:800;color:#222}
+.favqr-img{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain;background:#f4faf4}
+.favqr-tip{font-size:12px;color:#8b9099;padding:8px 16px 0}
+.favqr-nav{display:flex;justify-content:center;align-items:center;gap:12px;padding-top:10px;
+  font-size:13px;color:#555}
+.favqr-nav button{border:1px solid #e3e6e9;background:#f6f8f7;border-radius:8px;padding:5px 12px;
+  font-size:13px;font-weight:700;color:#4b515a;cursor:pointer}
+.favqr-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 16px}
 </style>
 </head>
 <body data-page-node-id="Dqy3cyjMZBWE28UKlq9F2U">
 <div data-page-node-id="Apq6rxqtLlVw4lvVzjjA3g" class="wrap">
-  <div data-page-node-id="N1p5CIMFEFE0BzrRagMl11" class="anti-loss-bar">
+  <div data-page-node-id="N1p5CIMFEFE0BzrRagMl11" class="top-bar">
     <button data-page-node-id="OweUzRNuG5sHqfDObnMhXh" type="button" class="anti-loss-btn" id="antiLossBtn">防走丢 · QQ群 <span data-page-node-id="7fpIhHfF71mmXrZCCItUHz" class="hl">672460232</span></button>
+    <button type="button" class="utility-btn" id="addDeskBtn">添加到桌面</button>
+    <button type="button" class="utility-btn" id="bgSettingBtn">设置背景</button>
   </div>
+  <section class="fav-panel open" id="favPanel">
+    <div class="fav-bar">
+      <button type="button" class="fav-toggle" id="favToggle"><span class="arrow" id="favArrow">▼</span><span class="heart">♥</span><span>我的收藏</span><span id="favCount"></span></button>
+      <button type="button" class="fav-qr-btn" id="favQrBtn">一键生成二维码</button>
+    </div>
+    <div class="fav-body" id="favBody"></div>
+  </section>
   <header data-page-node-id="EcZLtteILAPROEkoL7Vn56" class="hero">
     <div data-page-node-id="UJ5bBNSOHSe8eNBXUfM0UB" class="title-row">
       <h1 data-page-node-id="1Dnl4LzRhBb9weAikBKcqA" id="siteTitle">小呆瓜导航</h1>
@@ -158,6 +277,69 @@ footer{margin-top:32px;text-align:center;color:var(--text-3);font-size:13px}
       <button class="qr-btn qr-btn-open" id="qrOpen" type="button">打开链接</button>
       <button class="qr-btn qr-btn-copy" id="qrCopy" type="button">复制链接</button>
       <button class="qr-btn qr-btn-close" id="qrClose" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+<div class="desk-mask" id="deskMask" aria-hidden="true">
+  <div class="desk-card" role="dialog" aria-modal="true" aria-labelledby="deskTitle">
+    <div class="desk-head">
+      <div class="desk-title" id="deskTitle">添加「小呆瓜导航」到桌面</div>
+      <div class="desk-sub">添加到手机桌面后，下次像 App 一样一键直达，不怕找不到入口</div>
+      <button class="desk-x" id="deskX" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="desk-tabs">
+      <button class="desk-tab on" id="deskTabAndroid" type="button">安卓 / 鸿蒙手机</button>
+      <button class="desk-tab" id="deskTabIphone" type="button">苹果 iPhone</button>
+    </div>
+    <div class="desk-steps" id="deskSteps"></div>
+    <div class="desk-actions">
+      <button class="desk-btn desk-btn-copy" id="deskCopy" type="button">复制网址</button>
+      <button class="desk-btn desk-btn-ok" id="deskOk" type="button">我知道了</button>
+    </div>
+  </div>
+</div>
+<div class="desk-mask" id="bgMask" aria-hidden="true">
+  <div class="desk-card" role="dialog" aria-modal="true" aria-labelledby="bgTitle">
+    <div class="desk-head">
+      <div class="desk-title" id="bgTitle">设置背景</div>
+      <div class="desk-sub">选一个预设，或上传自己的图片；设置会保存在本机浏览器</div>
+      <button class="desk-x" id="bgX" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="bg-body">
+      <div class="bg-label">预设背景</div>
+      <div class="bg-presets" id="bgPresets"></div>
+      <div class="bg-label">自定义图片</div>
+      <div class="bg-row">
+        <label class="bg-upload" for="bgFile">选择图片</label>
+        <input id="bgFile" type="file" accept="image/*" hidden>
+        <input id="bgUrl" class="bg-input" type="url" placeholder="或粘贴图片网址 https://...">
+        <button class="bg-apply" id="bgUrlApply" type="button">应用</button>
+      </div>
+      <div class="bg-row bg-veil-row">
+        <span>白色遮罩</span>
+        <input id="bgVeil" type="range" min="0" max="70" value="15">
+        <span id="bgVeilVal">15%</span>
+      </div>
+    </div>
+    <div class="desk-actions">
+      <button class="desk-btn desk-btn-copy" id="bgReset" type="button">恢复默认</button>
+      <button class="desk-btn desk-btn-ok" id="bgOk" type="button">完成</button>
+    </div>
+  </div>
+</div>
+<div class="favqr-mask" id="favqrMask" aria-hidden="true">
+  <div class="favqr-card" role="dialog" aria-modal="true" aria-labelledby="favqrTitle">
+    <div class="favqr-head" id="favqrTitle">收藏二维码</div>
+    <img class="favqr-img" id="favqrImg" alt="收藏二维码图片">
+    <div class="favqr-tip">手机可长按图片保存到相册，或点击下方按钮下载</div>
+    <div class="favqr-nav" id="favqrNav">
+      <button type="button" id="favqrPrev">上一张</button>
+      <span id="favqrPage"></span>
+      <button type="button" id="favqrNext">下一张</button>
+    </div>
+    <div class="favqr-actions">
+      <button class="desk-btn desk-btn-copy" id="favqrClose" type="button">关闭</button>
+      <button class="desk-btn desk-btn-ok" id="favqrSave" type="button">保存图片</button>
     </div>
   </div>
 </div>
@@ -2491,6 +2673,7 @@ var qrcode = function() {
     a.href = origin || "javascript:void(0)";
     a.target = "_blank"; a.rel = "noopener noreferrer";
     a.setAttribute("data-name", (item.name||"").toLowerCase());
+    a.setAttribute("data-favkey", favKey(item));
     a.title = item.name + "\n" + item.url;
     var nm=document.createElement("span");
     nm.className = "nm" + (color ? " "+color : "");
@@ -2502,6 +2685,16 @@ var qrcode = function() {
       nm.appendChild(sp);
     }
     a.appendChild(nm);
+    var mark=document.createElement("span");
+    mark.className="fav-mark"+(isFav(item)?" on":"");
+    mark.textContent=isFav(item)?"♥":"♡";
+    mark.title=isFav(item)?"取消收藏":"收藏";
+    mark.setAttribute("role","button");
+    mark.addEventListener("click",function(e){
+      e.stopPropagation(); e.preventDefault();
+      toggleFav(item);
+    });
+    a.appendChild(mark);
     // 点击入口：弹出参考样式的二维码弹窗（打开链接/复制链接/关闭）
     a.addEventListener("click", function(e){
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
@@ -2640,6 +2833,325 @@ var qrcode = function() {
     copyText(qrCurrentUrl,function(){ toast("链接已复制"); });
   });
 
+  // ---------- 添加到桌面教程 ----------
+  var deskMask=$("deskMask"), deskSteps=$("deskSteps");
+  var deskTabA=$("deskTabAndroid"), deskTabI=$("deskTabIphone");
+  var siteName=DATA.title||"小呆瓜导航";
+  $("deskTitle").textContent="添加「"+siteName+"」到桌面";
+  var DESK_GUIDES={
+    android:[
+      ["点击浏览器底部或右上角的「菜单」图标（≡ 或 ⋮）","夸克 / 手机自带浏览器 / Chrome / Edge 均适用"],
+      ["找到「添加到桌面 / 添加到主屏幕 / 发送到桌面」","夸克浏览器：点击底部 ≡ → 收藏/工具箱 → 添加到桌面"],
+      ["点击确认添加即可","如提示无权限，请在手机「设置 → 应用权限」中允许浏览器「创建桌面快捷方式」"]
+    ],
+    iphone:[
+      ["使用系统 Safari 浏览器打开本页","若当前不在 Safari 中，可点击下方「复制网址」粘贴到 Safari 打开"],
+      ["点击底部工具栏中间的「分享」图标（↑）","在弹出的菜单中向上滑动"],
+      ["点击「添加到主屏幕」→ 右上角「添加」","桌面就会出现「"+siteName+"」快捷图标"]
+    ]
+  };
+  function renderDeskGuide(kind){
+    var steps=DESK_GUIDES[kind]||DESK_GUIDES.android;
+    deskSteps.innerHTML="";
+    steps.forEach(function(s,i){
+      var row=document.createElement("div"); row.className="desk-step";
+      var num=document.createElement("span"); num.className="desk-num"; num.textContent=String(i+1);
+      var body=document.createElement("div");
+      var t=document.createElement("div"); t.className="desk-step-t"; t.textContent=s[0];
+      var d=document.createElement("div"); d.className="desk-step-d"; d.textContent=s[1];
+      body.appendChild(t); body.appendChild(d); row.appendChild(num); row.appendChild(body);
+      deskSteps.appendChild(row);
+    });
+    if(kind==="android"){ deskTabA.classList.add("on"); deskTabI.classList.remove("on"); }
+    else{ deskTabI.classList.add("on"); deskTabA.classList.remove("on"); }
+  }
+  function closeDesk(){ deskMask.classList.remove("show"); deskMask.setAttribute("aria-hidden","true"); }
+  $("addDeskBtn").addEventListener("click",function(){
+    renderDeskGuide(/iPhone|iPad|iPod/i.test(navigator.userAgent||"")?"iphone":"android");
+    deskMask.classList.add("show"); deskMask.setAttribute("aria-hidden","false");
+  });
+  $("deskX").addEventListener("click",closeDesk);
+  $("deskOk").addEventListener("click",closeDesk);
+  deskMask.addEventListener("click",function(e){ if(e.target===deskMask) closeDesk(); });
+  deskTabA.addEventListener("click",function(){ renderDeskGuide("android"); });
+  deskTabI.addEventListener("click",function(){ renderDeskGuide("iphone"); });
+  $("deskCopy").addEventListener("click",function(){
+    copyText(location.href,function(){ toast("网址已复制，粘贴到浏览器打开即可"); });
+  });
+
+  // ---------- 设置背景 ----------
+  var BG_PRESETS=[
+    {name:"默认清新",base:"#f5f7f3",css:"radial-gradient(circle at 6% 0%,rgba(76,175,80,.10),transparent 42%),radial-gradient(circle at 94% 8%,rgba(120,180,90,.08),transparent 40%)"},
+    {name:"薄荷微风",base:"#eef9f2",css:"linear-gradient(135deg,#d9f5e3 0%,#eef9f2 55%,#dff0ff 100%)"},
+    {name:"暖阳米色",base:"#fff8ec",css:"linear-gradient(135deg,#fff1d6 0%,#fff8ec 55%,#ffe8de 100%)"},
+    {name:"晴空淡蓝",base:"#f2f8ff",css:"linear-gradient(135deg,#dceeff 0%,#f2f8ff 55%,#e6f4f1 100%)"},
+    {name:"樱花浅粉",base:"#fff5f8",css:"linear-gradient(135deg,#ffe4ef 0%,#fff5f8 55%,#f3eaff 100%)"},
+    {name:"森林绿意",base:"#e8f6e8",css:"linear-gradient(135deg,#c8ecd2 0%,#e8f6e8 55%,#cfe8d8 100%)"}
+  ];
+  var BG_KEY="xdg_nav_bg";
+  var bgMask=$("bgMask"), bgPresets=$("bgPresets"), bgVeil=$("bgVeil"), bgVeilVal=$("bgVeilVal");
+  var bgCurrent={type:"preset",index:0,value:"",veil:15};
+  function loadBg(){
+    try{
+      var raw=localStorage.getItem(BG_KEY);
+      if(raw){ var o=JSON.parse(raw); if(o&&typeof o==="object") bgCurrent=o; }
+    }catch(e){}
+    if(bgCurrent.veil==null) bgCurrent.veil=15;
+  }
+  function saveBg(){
+    try{ localStorage.setItem(BG_KEY,JSON.stringify(bgCurrent)); }
+    catch(e){ toast("背景已预览，但图片过大未能保存"); }
+  }
+  function applyBg(){
+    var c=bgCurrent;
+    var veil=Math.max(0,Math.min(70,Number(c.veil==null?15:c.veil)));
+    bgVeil.value=String(veil); bgVeilVal.textContent=veil+"%";
+    var veilCss="linear-gradient(rgba(255,255,255,"+(veil/100)+"),rgba(255,255,255,"+(veil/100)+")),";
+    if((c.type==="image"||c.type==="url") && c.value){
+      var safe=String(c.value).replace(/"/g,"%22").replace(/\)/g,"%29");
+      document.body.style.backgroundColor=c.base||"#f5f7f3";
+      document.body.style.backgroundImage=veilCss+"url(\""+safe+"\")";
+      document.body.style.backgroundSize="cover";
+      document.body.style.backgroundPosition="center";
+      document.body.style.backgroundAttachment="fixed";
+      document.body.style.backgroundRepeat="no-repeat";
+    }else{
+      var p=BG_PRESETS[c.index||0]||BG_PRESETS[0];
+      document.body.style.backgroundColor=p.base;
+      document.body.style.backgroundImage=veilCss+p.css;
+      document.body.style.backgroundSize="";
+      document.body.style.backgroundPosition="";
+      document.body.style.backgroundAttachment="";
+      document.body.style.backgroundRepeat="";
+    }
+    var nodes=bgPresets.children;
+    for(var i=0;i<nodes.length;i++){
+      if(c.type==="preset" && (c.index||0)===i) nodes[i].classList.add("on");
+      else nodes[i].classList.remove("on");
+    }
+    saveBg();
+  }
+  BG_PRESETS.forEach(function(p,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="bg-preset"; b.textContent=p.name;
+    b.style.background=p.css; b.style.backgroundColor=p.base;
+    b.addEventListener("click",function(){ bgCurrent={type:"preset",index:i,value:"",veil:15}; applyBg(); });
+    bgPresets.appendChild(b);
+  });
+  function closeBg(){ bgMask.classList.remove("show"); bgMask.setAttribute("aria-hidden","true"); }
+  $("bgSettingBtn").addEventListener("click",function(){
+    bgVeil.value=String(bgCurrent.veil==null?15:bgCurrent.veil);
+    bgVeilVal.textContent=bgVeil.value+"%";
+    bgMask.classList.add("show"); bgMask.setAttribute("aria-hidden","false");
+  });
+  $("bgX").addEventListener("click",closeBg);
+  $("bgOk").addEventListener("click",closeBg);
+  bgMask.addEventListener("click",function(e){ if(e.target===bgMask) closeBg(); });
+  $("bgReset").addEventListener("click",function(){
+    bgCurrent={type:"preset",index:0,value:"",veil:15};
+    $("bgUrl").value=""; applyBg(); toast("已恢复默认背景");
+  });
+  bgVeil.addEventListener("input",function(){
+    bgCurrent.veil=Number(bgVeil.value); bgVeilVal.textContent=bgVeil.value+"%"; applyBg();
+  });
+  $("bgUrlApply").addEventListener("click",function(){
+    var u=($("bgUrl").value||"").trim();
+    if(!/^https?:\/\//i.test(u)){ toast("请输入 http:// 或 https:// 开头的图片网址"); return; }
+    if(bgCurrent.veil<15) bgCurrent.veil=25;
+    bgCurrent={type:"url",index:0,value:u,veil:bgCurrent.veil};
+    applyBg(); toast("背景已应用");
+  });
+  $("bgFile").addEventListener("change",function(e){
+    var file=e.target.files && e.target.files[0];
+    if(!file) return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=1280, r=Math.min(1,max/Math.max(img.width,img.height));
+        var cv=document.createElement("canvas");
+        cv.width=Math.max(1,Math.round(img.width*r)); cv.height=Math.max(1,Math.round(img.height*r));
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        var data="";
+        try{ data=cv.toDataURL("image/jpeg",0.82); }catch(err){ data=reader.result; }
+        if(bgCurrent.veil<15) bgCurrent.veil=25;
+        bgCurrent={type:"image",index:0,value:data,veil:bgCurrent.veil};
+        applyBg(); toast("背景已应用");
+      };
+      img.onerror=function(){
+        bgCurrent={type:"image",index:0,value:reader.result,veil:bgCurrent.veil};
+        applyBg();
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value="";
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){
+      if(bgMask.classList.contains("show")) closeBg();
+      else if(deskMask.classList.contains("show")) closeDesk();
+    }
+  });
+  loadBg();
+  applyBg();
+
+  // ---------- 我的收藏 ----------
+  var FAV_KEY="xdg_nav_favs";
+  var favs=[];
+  try{ var fr=localStorage.getItem(FAV_KEY); if(fr) favs=JSON.parse(fr)||[]; }catch(e){}
+  function favKey(it){ return String(it.name||"")+"|"+String(it.url||""); }
+  function isFav(it){ return favs.indexOf(favKey(it))>=0; }
+  function saveFavs(){ try{ localStorage.setItem(FAV_KEY,JSON.stringify(favs)); }catch(e){} }
+  function syncFavMarks(){
+    var marks=document.querySelectorAll(".fav-mark");
+    for(var i=0;i<marks.length;i++){
+      var host=marks[i].parentNode;
+      var k=(host && host.getAttribute) ? host.getAttribute("data-favkey") : "";
+      var on=favs.indexOf(k)>=0;
+      marks[i].classList[on?"add":"remove"]("on");
+      marks[i].textContent=on?"♥":"♡";
+      marks[i].title=on?"取消收藏":"收藏";
+    }
+  }
+  function toggleFav(it){
+    var k=favKey(it), i=favs.indexOf(k);
+    if(i>=0){ favs.splice(i,1); toast("已取消收藏"); }
+    else{ favs.push(k); toast("已加入我的收藏"); }
+    saveFavs(); syncFavMarks(); renderFavPanel();
+  }
+  function getFavItems(){
+    var all=[];
+    DATA.sections.forEach(function(sec){ (sec.items||[]).forEach(function(it){ all.push(it); }); });
+    var picked=[];
+    favs.forEach(function(k){
+      for(var i=0;i<all.length;i++){ if(favKey(all[i])===k){ picked.push(all[i]); break; } }
+    });
+    return picked;
+  }
+  function renderFavPanel(){
+    var body=$("favBody");
+    $("favCount").textContent=favs.length?("("+favs.length+")"):"";
+    body.innerHTML="";
+    var picked=getFavItems();
+    if(picked.length>0){
+      var grid=document.createElement("div");
+      grid.className="fav-grid";
+      picked.forEach(function(it){ grid.appendChild(chipEl(it,"",false)); });
+      body.appendChild(grid);
+    }
+    var tip=document.createElement("div");
+    tip.className="fav-tip";
+    if(picked.length>0) tip.style.marginTop="8px";
+    tip.innerHTML='点各专区卡片右上角的 <span class="heart-o">♡</span> 收藏，常用入口会排在这里';
+    body.appendChild(tip);
+  }
+  var favPanel=$("favPanel");
+  $("favToggle").addEventListener("click",function(){
+    var open=favPanel.classList.toggle("open");
+    $("favArrow").textContent=open?"▼":"▲";
+  });
+  // ---------- 一键生成收藏二维码（每张最多 5 个） ----------
+  var FAVQR_MAX=5;
+  var favqrImages=[], favqrIdx=0;
+  function makeQrMatrix(text){
+    if(typeof qrcode!=="function") return null;
+    if(qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs["UTF-8"])
+      qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];
+    var levels=["M","L"], q=null;
+    for(var i=0;i<levels.length;i++){
+      try{ q=qrcode(0,levels[i]); q.addData(text); q.make(); break; }catch(e){ q=null; }
+    }
+    return q;
+  }
+  function roundRectPath(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+  }
+  function drawQrOn(ctx,q,x,y,size){
+    var n=q.getModuleCount(), quiet=4, total=n+quiet*2;
+    var mpx=Math.max(1,Math.floor(size/total));
+    var real=total*mpx;
+    var ox=x+Math.floor((size-real)/2), oy=y+Math.floor((size-real)/2);
+    ctx.fillStyle="#fff"; ctx.fillRect(ox,oy,real,real);
+    ctx.fillStyle="#000";
+    for(var r=0;r<n;r++) for(var c=0;c<n;c++){
+      if(q.isDark(r,c)) ctx.fillRect(ox+(c+quiet)*mpx,oy+(r+quiet)*mpx,mpx,mpx);
+    }
+  }
+  function buildFavQrImages(items){
+    var out=[], W=720, pad=28, headH=110, cardH=330, footH=60;
+    for(var s=0;s<items.length;s+=FAVQR_MAX){
+      var group=items.slice(s,s+FAVQR_MAX);
+      var H=headH+group.length*cardH+footH;
+      var cv=document.createElement("canvas");
+      cv.width=W; cv.height=H;
+      var ctx=cv.getContext("2d");
+      var gr=ctx.createLinearGradient(0,0,0,H);
+      gr.addColorStop(0,"#eaf9e4"); gr.addColorStop(1,"#f6fbf3");
+      ctx.fillStyle=gr; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#2e6b35"; ctx.font="bold 34px sans-serif"; ctx.textAlign="center";
+      ctx.fillText("「"+(DATA.title||"小呆瓜导航")+"」我的收藏二维码",W/2,70);
+      group.forEach(function(it,idx){
+        var y=headH+idx*cardH;
+        ctx.fillStyle="#fff"; roundRectPath(ctx,pad,y+8,W-pad*2,cardH-22,20); ctx.fill();
+        var nm=String(it.name||"");
+        if(nm.length>16) nm=nm.slice(0,15)+"…";
+        ctx.fillStyle="#22382a"; ctx.font="bold 28px sans-serif"; ctx.textAlign="center";
+        ctx.fillText(nm,W/2,y+58);
+        var q=makeQrMatrix(String(it.url||""));
+        if(q) drawQrOn(ctx,q,W/2-115,y+76,230);
+        else{ ctx.fillStyle="#999"; ctx.font="20px sans-serif"; ctx.fillText("二维码生成失败",W/2,y+200); }
+      });
+      ctx.fillStyle="#7a8f7d"; ctx.font="20px sans-serif"; ctx.textAlign="center";
+      ctx.fillText("长按识别二维码 · "+(DATA.title||"小呆瓜导航"),W/2,H-24);
+      out.push(cv.toDataURL("image/png"));
+    }
+    return out;
+  }
+  function closeFavQr(){
+    $("favqrMask").classList.remove("show");
+    $("favqrMask").setAttribute("aria-hidden","true");
+  }
+  function showFavQr(index){
+    favqrIdx=index;
+    $("favqrImg").src=favqrImages[index];
+    $("favqrTitle").textContent="收藏二维码（"+(index+1)+"/"+favqrImages.length+"）";
+    $("favqrPage").textContent=(index+1)+" / "+favqrImages.length;
+    $("favqrPrev").style.display=index>0?"inline-block":"none";
+    $("favqrNext").style.display=index<favqrImages.length-1?"inline-block":"none";
+    $("favqrNav").style.display=favqrImages.length>1?"flex":"none";
+    $("favqrMask").classList.add("show");
+    $("favqrMask").setAttribute("aria-hidden","false");
+  }
+  $("favQrBtn").addEventListener("click",function(){
+    var picked=getFavItems();
+    if(!picked.length){ toast("请先收藏入口，再生成二维码"); return; }
+    try{
+      favqrImages=buildFavQrImages(picked);
+      showFavQr(0);
+    }catch(e){ toast("生成失败，请稍后再试"); }
+  });
+  $("favqrSave").addEventListener("click",function(){
+    if(!favqrImages.length) return;
+    var a=document.createElement("a");
+    a.href=favqrImages[favqrIdx];
+    a.download="我的收藏二维码"+(favqrImages.length>1?("_"+(favqrIdx+1)):"")+".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast("已开始下载，手机可长按图片保存");
+  });
+  $("favqrClose").addEventListener("click",closeFavQr);
+  $("favqrPrev").addEventListener("click",function(){ if(favqrIdx>0) showFavQr(favqrIdx-1); });
+  $("favqrNext").addEventListener("click",function(){ if(favqrIdx<favqrImages.length-1) showFavQr(favqrIdx+1); });
+  $("favqrMask").addEventListener("click",function(e){ if(e.target===$("favqrMask")) closeFavQr(); });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape" && $("favqrMask").classList.contains("show")) closeFavQr();
+  });
+
+  renderFavPanel();
   render("");
 })();
 </script>
